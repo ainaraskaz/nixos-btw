@@ -52,40 +52,7 @@
 		extraConfig = "set -g status-bg white
 		set -g status-fg black";
 	};
-	programs.waybar = {
-		enable = true;
-		systemd = {
-			enable = true;	
-		};
-		style = ./config/waybar/style.css;
-		settings = [{
-			layer = "top";
-			position = "top";
-			height = 30;
-			modules-left = [];
-			modules-center = [ "niri/workspaces" ];
-			modules-right = [];
-			
-			"niri/workspaces" = {
-				all-outputs = true;
-				format = "{icon}";
-				format-icon = {
-					browser = ""; 	
-				};
-			};
-			"battery" =  {
-			    bat = "BAT2";
-			    interval = 60;
-			    states = {
-			        warning = 30;
-			        critical = 15;
-			    };
-			    format = "{capacity}% {icon}";
-			    max-length = 25;
-			};
-		}];       	
-	};                	
-                          	
+	home.file.".config/niri".source = ./config/niri;
                           	
 }                         	
                           	
