@@ -52,6 +52,18 @@
 		extraConfig = "set -g status-bg white
 		set -g status-fg black";
 	};
+	xdg.portal = {
+    		enable = true;
+    		wlr = {
+    		  enable = true;
+    		  settings = {
+    		    screencast = {
+    		      chooser_type = "simple";
+    		      chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -ro";
+    		    };
+    		  };
+    		};
+  	};
 	home.file.".config/niri".source = ./config/niri;
 	home.file.".config/waybar".source = ./config/waybar;
                           	
