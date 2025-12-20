@@ -23,9 +23,7 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable niri.
-  programs.niri = {
-	enable = true;
-  };
+  programs.hyprland.enable = true;
   services.getty.autologinUser = "ainaras";
   fonts.packages = with pkgs;[
 	nerd-fonts.jetbrains-mono
@@ -62,18 +60,6 @@
   };
 
   programs.firefox.enable = true;
-xdg.portal = {
-    enable = true;
-    wlr = {
-      enable = true;
-      settings = {
-        screencast = {
-          chooser_type = "simple";
-          chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -ro";
-        };
-      };
-    };
-  };
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -83,6 +69,7 @@ xdg.portal = {
 	fuzzel
 	xdg-desktop-portal-gtk
 	xdg-desktop-portal-gnome
+	xdg-desktop-portal-hyprland
 	gnome-keyring
 	neovim
 	wget
