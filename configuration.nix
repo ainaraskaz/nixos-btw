@@ -77,6 +77,7 @@
 	xwayland-satellite
 	bat
 	waybar
+	wofi
   ];
   
 
