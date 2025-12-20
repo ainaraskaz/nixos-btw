@@ -79,6 +79,7 @@
 	xwayland-satellite
 	bat
 	xdg-desktop-portal
+	waybar
   ];
   
 
