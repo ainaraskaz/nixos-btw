@@ -53,6 +53,7 @@
 		set -g status-fg black";
 	};
 	home.file.".config/niri".source = ./config/niri;
+	home.file.".config/waybar".source = ./config/waybar;
                           	
 }                         	
                           	
