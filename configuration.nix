@@ -23,7 +23,6 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable niri.
-  programs.hyprland.enable = true;
   services.getty.autologinUser = "ainaras";
   fonts.packages = with pkgs;[
 	nerd-fonts.jetbrains-mono

@@ -52,6 +52,12 @@
 		extraConfig = "set -g status-bg white
 		set -g status-fg black";
 	};
+	wayland.windowManager.hyprland = {
+		enable = true;
+		plugins = [
+			inputs.hyprland-plugins.packages.${pkgs.system}.hyprscrolling
+		];
+	};
 	
 	home.file.".config/niri".source = ./config/niri;
 	home.file.".config/waybar".source = ./config/waybar;
