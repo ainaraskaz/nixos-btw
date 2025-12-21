@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ inputs, config, pkgs, ... }:
 
 {
   imports =
@@ -23,6 +23,11 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable niri.
+  programs.hyprland = {
+	enable = true;
+	package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatfom.system}.hyprland;
+	portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-hyprland;
+  };
   services.getty.autologinUser = "ainaras";
   fonts.packages = with pkgs;[
 	nerd-fonts.jetbrains-mono
