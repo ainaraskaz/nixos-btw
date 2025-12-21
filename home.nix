@@ -1,6 +1,9 @@
-{ inputs, config, pkgs, ...}:
+{ config, pkgs, ...}:
 
 {
+	home.packages = with pkgs; [
+		waybar
+	];
 	home.username = "ainaras";
 	home.homeDirectory = "/home/ainaras";
 	home.stateVersion = "25.05";
@@ -27,6 +30,17 @@
 			];
 			theme = "robbyrussell";
 		};
+		profileExtra = ''
+			if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+				niri 
+			fi
+		'';
+		loginExtra = ''
+			if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+				exec uwsm start -S niri.desktop
+			fi
+		'';
+
 		autosuggestion.enable = true;
 		syntaxHighlighting.enable = true;
 	};
@@ -52,15 +66,23 @@
 		extraConfig = "set -g status-bg white
 		set -g status-fg black";
 	};
-	wayland.windowManager.hyprland = {
+	programs.waybar = {
 		enable = true;
-		plugins = [
-			inputs.hyprland-plugins.packages.${pkgs.system}.hyprscrolling
-		];
-	};
+		style = ./config/waybar/style.css;
+		settings = {
+			mainBar = {
+				layer = "top";
+				position = "top";
+				height = 30;
+				modules-left = ["clock"];
+				modules-center = ["niri/workspaces"];
+				modules-right = ["niri/language"];
+			};
+		};
+	};	
+	
 	
 	home.file.".config/niri".source = ./config/niri;
-	home.file.".config/waybar".source = ./config/waybar;
                           	
 }                         	
                           	

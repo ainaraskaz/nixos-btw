@@ -1,5 +1,4 @@
 { inputs, config, pkgs, ... }:
-
 {
   imports =
     [ # Include the results of the hardware scan.
@@ -23,12 +22,9 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   # Enable niri.
-  programs.hyprland = {
-	enable = true;
-	package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatfom.system}.hyprland;
-	portalPackage = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-hyprland;
-  };
+  programs.niri.enable = true;  
   services.getty.autologinUser = "ainaras";
+  services.dbus.enable = true;
   fonts.packages = with pkgs;[
 	nerd-fonts.jetbrains-mono
   ];
@@ -52,7 +48,6 @@
     # no need to redefine it in your config for now)
     #media-session.enable = true;
   };
-
   users.users.ainaras = {
     isNormalUser = true;
     description = "ainaras";
@@ -64,26 +59,44 @@
   };
 
   programs.firefox.enable = true;
+  programs.uwsm = {
+	enable = true;
+	waylandCompositors = {
+		niri = {
+			prettyName = "niri";
+			comment = "Niri compositor managed with uwsm";
+			binPath = "/run/current-system/sw/bin/niri";
+		};
+	};
+  };
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
-
+  xdg.portal = {
+	enable = true;
+	xdgOpenUsePortal = true;
+	extraPortals = with pkgs; [
+		xdg-desktop-portal-gnome
+		xdg-desktop-portal-gtk
+		xdg-desktop-portal-wlr
+	];
+  };
   # List packages installed in system profile. To search, run:
   environment.systemPackages = with pkgs; [
   	git
 	fuzzel
-	xdg-desktop-portal-gtk
-	xdg-desktop-portal-gnome
-	xdg-desktop-portal-hyprland
-	gnome-keyring
 	neovim
 	wget
 	xwayland
 	xwayland-satellite
 	bat
-	waybar
 	wofi
+	mako
+	kdePackages.polkit-kde-agent-1
+	xdg-desktop-portal
+	xdg-desktop-portal-wlr
+	xdg-desktop-portal-gnome
+	xdg-desktop-portal-gtk
   ];
-  
 
   system.stateVersion = "25.11"; # Did you read the comment?
 
