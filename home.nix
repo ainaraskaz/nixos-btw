@@ -118,6 +118,9 @@
     enable = true;
     defaultEditor = true;
     extraLuaConfig = ''
+      vim.g.mapleader = " "
+      vim.g.localleader = " "
+
       vim.opt.number = true
       vim.opt.relativenumber = true
       vim.opt.tabstop = 2
@@ -132,9 +135,12 @@
       require("oil").setup()
       require("mini.pairs").setup()
       require("mini.surround").setup()
-      require("lualine").setup()
 
       vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+      vim.keymap.set("n", "<S-l>" , "<Cmd>BufferLineCycleNext<CR>", { desc = "Next bar to the left" })
+      vim.keymap.set("n", "<S-h>" , "<Cmd>BufferLineCyclePrev<CR>", { desc = "Next bar to the right" })
+      vim.keymap.set("n", "<leader>bl" , "<Cmd>BufferLineCloseRight<CR>", { desc = "Close bar to the right" })
+      vim.keymap.set("n", "<leader>bh" , "<Cmd>BufferLineCloseLeft<CR>", { desc = "Close bar to the left" })
     '';
     plugins = with pkgs.vimPlugins; [
       vim-nix
@@ -147,6 +153,60 @@
       nvim-web-devicons
       {
         plugin = lualine-nvim;
+        type = "lua";
+        config = ''
+          require('lualine').setup({
+            options = {
+              icons_enabled = true,
+              theme = 'moonfly',
+              comment_seperators = {},
+              section_seperators = {},
+              disabled_filetypes = {
+                statusline = {},
+                winbar = {},
+              },
+              ignore_focus = {},
+              always_divide_middle = true,
+              globalstatus = false,
+              refresh = {
+                statusline = 1000,
+                tabline = 1000,
+                winbar = 1000,
+              }
+            },
+            sections = {
+              lualine_a = {'mode'},
+              lualine_b = {'branch', 'diff', 'diagnostics'},
+              lualine_c = {'filename'},
+              lualine_x = {'fileformat', 'filetype'},
+              lualine_y = {'progress'},
+              lualine_z = {'location'}
+            },
+            inactive_sections = {
+              lualine_a = {},
+              lualine_b = {},
+              lualine_c = {'filename'},
+              lualine_x = {'location'},
+              lualine_y = {},
+              lualine_z = {}
+            },
+            tabline = {},
+            winbar = {},
+            inactive_winbar = {},
+            extensions = {}
+          })
+        '';
+      }
+      {
+        plugin = bufferline-nvim;
+        type = "lua";
+        config = ''
+          require("bufferline").setup({
+            options = {
+              always_show_bufferline = false
+            }
+          })
+        '';
       }
       {
         plugin = nvim-treesitter.withPlugins (plugins: with plugins;[
