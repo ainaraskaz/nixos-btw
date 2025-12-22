@@ -84,7 +84,6 @@
   environment.systemPackages = with pkgs; [
   	git
 	fuzzel
-	neovim
 	wget
 	xwayland
 	xwayland-satellite
@@ -96,8 +95,16 @@
 	xdg-desktop-portal-wlr
 	xdg-desktop-portal-gnome
 	xdg-desktop-portal-gtk
+  discord
+  gcc
   ];
-
+  nix = {
+	gc = {
+		automatic = true;
+		options = "--delete-older-than 7d";
+	};
+	optimise.automatic = true;
+  };
   system.stateVersion = "25.11"; # Did you read the comment?
 
 }

@@ -5,7 +5,7 @@
 
 window#waybar {
     background-color: #000000;
-    border-bottom: 3px solid rgba(100, 114, 125, 0.5);
+    border: none;
     color: #ffffff;
     transition-property: background-color;
     transition-duration: .5s;
@@ -15,249 +15,124 @@ window#waybar.hidden {
     opacity: 0.2;
 }
 
-/*
-window#waybar.empty {
-    background-color: transparent;
-}
-window#waybar.solo {
-    background-color: #FFFFFF;
-}
-*/
-
-window#waybar.termite {
-    background-color: #3F3F3F;
-}
-
-window#waybar.chromium {
-    background-color: #000000;
-    border: none;
-}
-
+/* Button hover effects */
 button {
-    /* Use box-shadow instead of border so the text isn't offset */
-    box-shadow: inset 0 -3px transparent;
-    /* Avoid rounded borders under each button name */
     border: none;
-    border-radius: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    transition: all 0.2s ease;
 }
 
-/* https://github.com/Alexays/Waybar/wiki/FAQ#the-workspace-buttons-have-a-strange-hover-effect */
 button:hover {
-    background: inherit;
-    box-shadow: inset 0 -3px #ffffff;
+    background: rgba(255, 255, 255, 0.1);
 }
 
-/* you can set a style on hover for any module like this */
-#pulseaudio:hover {
-    background-color: #a37800;
-}
-
+/* Workspaces */
 #workspaces button {
-    padding: 0 5px;
+    padding: 0 12px;
     background-color: transparent;
-    color: #ffffff;
+    color: #888888;
+    margin: 2px 1px;
+    border-radius: 6px;
 }
 
 #workspaces button:hover {
-    background: rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
 }
 
-#workspaces button.focused {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
+#workspaces button.active {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-weight: bold;
 }
 
 #workspaces button.urgent {
-    background-color: #eb4d4b;
+    background-color: rgba(255, 68, 68, 0.3);
+    color: #ffffff;
+    animation: urgent-pulse 2s infinite;
 }
 
-#mode {
-    background-color: #64727D;
-    box-shadow: inset 0 -3px #ffffff;
-}
 
+/* Module containers */
 #clock,
 #battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
 #network,
 #pulseaudio,
-#wireplumber,
-#custom-media,
 #tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#power-profiles-daemon,
-#mpd {
-    padding: 0 10px;
+#language,
+#custom-power {
+    padding: 0 14px;
+    margin: 4px 3px;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
     color: #ffffff;
+    transition: all 0.3s ease;
 }
 
-#window,
-#workspaces {
-    margin: 0 4px;
+/* Hover effects for modules */
+#clock:hover,
+#battery:hover,
+#network:hover,
+#pulseaudio:hover,
+#tray:hover,
+#language:hover,
+#custom-power:hover {
+    background-color: rgba(255, 255, 255, 0.15);
 }
 
-/* If workspaces is the leftmost module, omit left margin */
-.modules-left > widget:first-child > #workspaces {
-    margin-left: 0;
-}
-
-/* If workspaces is the rightmost module, omit right margin */
-.modules-right > widget:last-child > #workspaces {
-    margin-right: 0;
-}
-
+/* Clock */
 #clock {
-      background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.12);
 }
 
+/* Battery */
 #battery {
-    background-color: #ffffff;
-    color: #000000;
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 #battery.charging, #battery.plugged {
-    color: #ffffff;
-    background-color: #26A65B;
+    background-color: rgba(46, 204, 113, 0.25);
 }
 
-@keyframes blink {
-    to {
-        background-color: #ffffff;
-        color: #000000;
-    }
+#battery.warning {
+    background-color: rgba(241, 196, 15, 0.25);
 }
 
-/* Using steps() instead of linear as a timing function to limit cpu usage */
 #battery.critical:not(.charging) {
-    background-color: #f53c3c;
-    color: #ffffff;
-    animation-name: blink;
-    animation-duration: 0.5s;
-    animation-timing-function: steps(12);
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
+    background-color: rgba(231, 76, 60, 0.25);
+    animation: critical-blink 1s infinite;
 }
 
-#power-profiles-daemon {
-    padding-right: 15px;
-}
 
-#power-profiles-daemon.performance {
-    background-color: #f53c3c;
-    color: #ffffff;
-}
 
-#power-profiles-daemon.balanced {
-    background-color: #2980b9;
-    color: #ffffff;
-}
-
-#power-profiles-daemon.power-saver {
-    background-color: #2ecc71;
-    color: #000000;
-}
-
-label:focus {
-    background-color: #000000;
-}
-
-#cpu {
-    background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
-}
-
-#memory {
-   
-    background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
-}
-
-#disk {
-    background-color: #964B00;
-}
-
-#backlight {
-    background-color: #90b1b1;
-}
-
+/* Network */
 #network {
-    background-color: #2980b9;
+    background-color: rgba(52, 152, 219, 0.15);
+}
+
+#network.connected {
+    background-color: rgba(52, 152, 219, 0.2);
 }
 
 #network.disconnected {
-    background-color: #f53c3c;
+    background-color: rgba(231, 76, 60, 0.15);
 }
 
+/* PulseAudio */
 #pulseaudio {
-    background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
+    background-color: rgba(155, 89, 182, 0.15);
 }
 
 #pulseaudio.muted {
-    background-color: #90b1b1;
-    color: #2a5c45;
+    background-color: rgba(149, 165, 166, 0.15);
+    color: #aaaaaa;
 }
 
-#wireplumber {
-    background-color: #fff0f5;
-    color: #000000;
-}
-
-#wireplumber.muted {
-    background-color: #f53c3c;
-}
-
-#custom-media {
-    background-color: #66cc99;
-    color: #2a5c45;
-    min-width: 100px;
-}
-
-#custom-media.custom-spotify {
-    background-color: #66cc99;
-}
-
-#custom-media.custom-vlc {
-    background-color: #ffa000;
-}
-
-#temperature {
-     background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
-}
-
-#temperature.critical {
-    background-color: #eb4d4b;
-}
-
+/* Tray */
 #tray {
-      background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 #tray > .passive {
@@ -266,87 +141,72 @@ label:focus {
 
 #tray > .needs-attention {
     -gtk-icon-effect: highlight;
-    background-color: #eb4d4b;
+    background-color: rgba(231, 76, 60, 0.25);
 }
 
-#idle_inhibitor {
-    background-color: #2d3436;
-}
-
-#idle_inhibitor.activated {
-    background-color: #ecf0f1;
-    color: #2d3436;
-}
-
-#mpd {
-    background-color: #66cc99;
-    color: #2a5c45;
-}
-
-#mpd.disconnected {
-    background-color: #f53c3c;
-}
-
-#mpd.stopped {
-    background-color: #90b1b1;
-}
-
-#mpd.paused {
-    background-color: #51a37a;
-}
-
+/* Language */
 #language {
-      background-color: #000000;
-    color: #ffffff;
-    border-style: solid;
-    border-width: 2px;
-    border-color: #ffffff;
-    padding: 0 5px;
-    margin: 0 5px;
-    min-width: 16px;
+    min-width: 22px;
+    font-weight: bold;
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
-#keyboard-state {
-    background: #97e1ad;
-    color: #000000;
-    padding: 0 0px;
-    margin: 0 5px;
-    min-width: 16px;
+/* Power button example (add to your config if needed) */
+#custom-power {
+    background-color: rgba(231, 76, 60, 0.15);
+    padding: 0 16px;
 }
 
-#keyboard-state > label {
-    padding: 0 5px;
+#custom-power:hover {
+    background-color: rgba(231, 76, 60, 0.25);
 }
 
-#keyboard-state > label.locked {
-    background: rgba(0, 0, 0, 0.2);
+/* Module spacing */
+.modules-left, .modules-center, .modules-right {
+    padding: 0 10px;
 }
 
-#scratchpad {
-    background: rgba(0, 0, 0, 0.2);
+/* Leftmost and rightmost modules */
+.modules-left > widget:first-child > #workspaces {
+    margin-left: 0;
 }
 
-#scratchpad.empty {
-	background-color: transparent;
+.modules-right > widget:last-child > #workspaces {
+    margin-right: 0;
 }
 
-#privacy {
-    padding: 0;
+/* Window module */
+#window {
+    margin: 0 12px;
+    padding: 0 12px;
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    color: #cccccc;
+    font-style: italic;
 }
 
-#privacy-item {
-    padding: 0 5px;
-    color: white;
+/* Mode indicator */
+#mode {
+    background-color: rgba(100, 114, 125, 0.3);
+    border-radius: 8px;
+    padding: 0 12px;
 }
 
-#privacy-item.screenshare {
-    background-color: #cf5700;
+/* Separator style (if you use separators) */
+#custom-separator {
+    color: rgba(255, 255, 255, 0.2);
+    padding: 0 4px;
+    margin: 0;
+    font-weight: bold;
 }
 
-#privacy-item.audio-in {
-    background-color: #1ca000;
+/* Backlight module (if you use it) */
+#backlight {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    padding: 0 14px;
 }
 
-#privacy-item.audio-out {
-    background-color: #0069d4;
+#backlight:hover {
+    background-color: rgba(255, 255, 255, 0.15);
 }
