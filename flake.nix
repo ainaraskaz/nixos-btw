@@ -6,7 +6,6 @@
 		home-manager = {
 			url = "github:nix-community/home-manager";
 			inputs.nixpkgs.follows = "nixpkgs";
-
 		};	
 	};
 
@@ -15,12 +14,13 @@
 			system = "x86_64-linux";
 			specialArgs = { inherit inputs; };
 			modules = [
-				./configuration.nix
+        ./configuration.nix
 				home-manager.nixosModules.home-manager
 				{
 					home-manager = {
 						useGlobalPkgs = true;
-						useUserPackages = true;
+            useUserPackages = true;
+            extraSpecialArgs = { inherit inputs; };
 						users.ainaras = import ./home.nix;
 						backupFileExtension = "backup";
 					};
