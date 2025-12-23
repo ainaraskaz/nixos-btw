@@ -32,6 +32,7 @@
   services.dbus.enable = true;
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
+    corefonts
   ];
 
   # Configure keymap in X11
@@ -81,6 +82,7 @@
   };
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.allowUnfreePredicate = true;
   xdg.portal = {
     enable = true;
     xdgOpenUsePortal = true;
@@ -112,6 +114,12 @@
     gcc
     swaylock
     swayidle
+    onlyoffice-desktopeditors
+    onlyoffice-documentserver
+    sqlite
+    go
+    gopls
+    fastfetch
   ];
   nix = {
     gc = {

@@ -33,7 +33,7 @@
           }
         }
       })    
-      vim.lsp.enable({'clangd', 'nil_ls'})
+      vim.lsp.enable({'clangd', 'nil_ls', 'gopls'})
 
       require("oil").setup()
       require("mini.pairs").setup()
@@ -53,11 +53,17 @@
       blink-cmp
       mini-pairs
       mini-surround
-      nvim-fzf
       oil-nvim
       nvim-web-devicons
       nvim-lspconfig
       friendly-snippets
+      {
+        plugin = fzf-lua;
+        type = "lua";
+        config = ''
+          require("fzf-lua").setup()
+        '';
+      }
       {
         plugin = nvim-ts-autotag;
         type = "lua";

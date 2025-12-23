@@ -1,5 +1,25 @@
 { config, pkgs, ... }:
 {
+  programs.fuzzel = {
+    enable = true;
+    settings = {
+      colors = {
+        background = "000000ff";
+        text = "ffffffff";
+        promt = "ffffffff";
+        input = "ffffffff";
+        border = "ffffffff";
+      };
+    };
+  };
+  services.mako = {
+    enable = true;
+    settings = {
+      background-color = "#000000";
+      border-color = "#FFFFFF";
+      default-timeout = 3000;
+    };
+  };
   programs.waybar = {
     enable = true;
     style = ../config/waybar/style.css;
