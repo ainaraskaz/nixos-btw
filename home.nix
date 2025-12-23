@@ -133,7 +133,7 @@
       vim.opt.clipboard = "unnamedplus"
       vim.opt.cmdheight = 0
       vim.opt.laststatus = 3
-      
+
       vim.cmd("colorscheme moonfly")
       vim.cmd[[set completeopt+=menuone,noselect,popup]]
 
@@ -158,6 +158,7 @@
       vim.keymap.set("n", "<S-h>" , "<Cmd>BufferLineCyclePrev<CR>", { desc = "Next bar to the right" })
       vim.keymap.set("n", "<leader>bl" , "<Cmd>BufferLineCloseRight<CR>", { desc = "Close bar to the right" })
       vim.keymap.set("n", "<leader>bh" , "<Cmd>BufferLineCloseLeft<CR>", { desc = "Close bar to the left" })
+      vim.keymap.set("n", "<leader>f", vim.lsp.buf.format)
     '';
     plugins = with pkgs.vimPlugins; [
       vim-nix
@@ -181,7 +182,7 @@
         plugin = luasnip;
         type = "lua";
         config = ''
-            require("luasnip.loaders.from_vscode").lazy_load()
+          require("luasnip.loaders.from_vscode").lazy_load()
         '';
       }
       {
@@ -203,24 +204,7 @@
         '';
       }
       {
-        plugin = nvim-treesitter.withPlugins (plugins: with plugins;[
-          tree-sitter-nix
-          tree-sitter-lua
-
-          tree-sitter-javascript
-          tree-sitter-typescript
-          tree-sitter-html
-          tree-sitter-css
-          tree-sitter-tsx
-          tree-sitter-bash
-          tree-sitter-perl
-          tree-sitter-python
-          tree-sitter-go
-          tree-sitter-c
-          tree-sitter-cpp
-          tree-sitter-json
-
-        ]);
+        plugin = nvim-treesitter.withAllGrammars;
         type = "lua";
         config = ''
           require("nvim-treesitter.configs").setup({
@@ -233,7 +217,6 @@
           })
         '';
       }
-      
 
     ];
     extraPackages = with pkgs; [
@@ -242,9 +225,10 @@
       ripgrep
       fzf
       fd
+      clang-tools
     ];
 
   };
 
   home.file.".config/niri".source = ./config/niri;
-}                         	
+}
