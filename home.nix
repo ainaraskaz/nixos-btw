@@ -124,17 +124,34 @@
       vim.opt.number = true
       vim.opt.relativenumber = true
       vim.opt.tabstop = 2
+      vim.opt.wrap = false
       vim.opt.shiftwidth = 2
       vim.opt.expandtab = true
       vim.opt.termguicolors = true
       vim.opt.cursorline = true
       vim.opt.scrolloff = 999
       vim.opt.clipboard = "unnamedplus"
+      vim.opt.cmdheight = 0
+      vim.opt.laststatus = 3
+      
       vim.cmd("colorscheme moonfly")
+      vim.cmd[[set completeopt+=menuone,noselect,popup]]
+
+      vim.lsp.config('*', {
+          capabilities = {
+          textDocument = {
+            semanticTokens = {
+              multilineTokenSupport = true,
+            }
+          }
+        }
+      })    
+      vim.lsp.enable({'clangd', 'nil_ls'})
 
       require("oil").setup()
       require("mini.pairs").setup()
       require("mini.surround").setup()
+      require("blink.cmp").setup();
 
       vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
       vim.keymap.set("n", "<S-l>" , "<Cmd>BufferLineCycleNext<CR>", { desc = "Next bar to the left" })
@@ -151,50 +168,27 @@
       nvim-fzf
       oil-nvim
       nvim-web-devicons
+      nvim-lspconfig
+      friendly-snippets
+      {
+        plugin = nvim-ts-autotag;
+        type = "lua";
+        config = ''
+          require("nvim-ts-autotag").setup()
+        '';
+      }
+      {
+        plugin = luasnip;
+        type = "lua";
+        config = ''
+            require("luasnip.loaders.from_vscode").lazy_load()
+        '';
+      }
       {
         plugin = lualine-nvim;
         type = "lua";
         config = ''
-          require('lualine').setup({
-            options = {
-              icons_enabled = true,
-              theme = 'moonfly',
-              comment_seperators = {},
-              section_seperators = {},
-              disabled_filetypes = {
-                statusline = {},
-                winbar = {},
-              },
-              ignore_focus = {},
-              always_divide_middle = true,
-              globalstatus = false,
-              refresh = {
-                statusline = 1000,
-                tabline = 1000,
-                winbar = 1000,
-              }
-            },
-            sections = {
-              lualine_a = {'mode'},
-              lualine_b = {'branch', 'diff', 'diagnostics'},
-              lualine_c = {'filename'},
-              lualine_x = {'fileformat', 'filetype'},
-              lualine_y = {'progress'},
-              lualine_z = {'location'}
-            },
-            inactive_sections = {
-              lualine_a = {},
-              lualine_b = {},
-              lualine_c = {'filename'},
-              lualine_x = {'location'},
-              lualine_y = {},
-              lualine_z = {}
-            },
-            tabline = {},
-            winbar = {},
-            inactive_winbar = {},
-            extensions = {}
-          })
+          require('lualine').setup()
         '';
       }
       {
@@ -215,10 +209,14 @@
 
           tree-sitter-javascript
           tree-sitter-typescript
+          tree-sitter-html
+          tree-sitter-css
+          tree-sitter-tsx
           tree-sitter-bash
           tree-sitter-perl
           tree-sitter-python
           tree-sitter-go
+          tree-sitter-c
           tree-sitter-cpp
           tree-sitter-json
 
