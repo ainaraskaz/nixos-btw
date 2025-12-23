@@ -33,12 +33,12 @@
     };
     profileExtra = ''
       			if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
-      				niri 
+      				niri-session 
       			fi
       		'';
     loginExtra = ''
-      			if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
-      				exec uwsm start -S niri.desktop
+            if [ -z "$WAYLAND_DISPLAY" ] && [ "$XDG_VTNR" = 1 ]; then
+              niri-session
       			fi
       		'';
 
