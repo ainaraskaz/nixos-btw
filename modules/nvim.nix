@@ -113,11 +113,7 @@
 
     ];
     extraPackages = with pkgs; [
-      wl-clipboard
       nil
-      ripgrep
-      fzf
-      fd
       clang-tools
     ];
 

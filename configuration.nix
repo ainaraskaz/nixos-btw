@@ -62,6 +62,8 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "docker"
+      "libvirtd"
     ];
     shell = pkgs.zsh;
     ignoreShellProgramCheck = true;
@@ -70,6 +72,13 @@
   };
 
   programs.firefox.enable = true;
+  programs.steam = {
+    enable = true;
+    extraCompatPackages = with pkgs; [
+      proton-ge-bin
+    ];
+  };
+  programs.gamemode.enable = true;
   programs.uwsm = {
     enable = true;
     waylandCompositors = {
@@ -120,10 +129,18 @@
     go
     gopls
     fastfetch
-    steam
     wine
     heroic
     spotify
+    fzf
+    ripgrep
+    wl-clipboard
+    fd
+    mpv
+    imv
+    kdePackage.dolphin
+    openfortivpn
+    jetbrains.idea
   ];
   nix = {
     gc = {
@@ -132,6 +149,11 @@
     };
     optimise.automatic = true;
   };
+  virtualisation.docker = {
+    enable = true;
+  };
+  virtualisation.libvirtd.enable = true;
+  programs.virt-manager.enable = true;
   system.stateVersion = "25.11"; # Did you read the comment?
 
 }
