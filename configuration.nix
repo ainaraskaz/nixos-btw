@@ -123,6 +123,7 @@
     steam
     wine
     heroic
+    spotify
   ];
   nix = {
     gc = {

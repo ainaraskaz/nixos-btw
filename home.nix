@@ -5,6 +5,7 @@
     ./modules/nvim.nix
     ./modules/desktop.nix
     ./modules/terminal.nix
+    ./modules/programs.nix
   ];
   home.packages = with pkgs; [
     waybar
