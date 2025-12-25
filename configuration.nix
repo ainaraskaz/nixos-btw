@@ -138,7 +138,7 @@
     fd
     mpv
     imv
-    kdePackage.dolphin
+    kdePackages.dolphin
     openfortivpn
     jetbrains.idea
   ];
