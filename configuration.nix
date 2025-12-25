@@ -120,6 +120,9 @@
     go
     gopls
     fastfetch
+    steam
+    wine
+    heroic
   ];
   nix = {
     gc = {
