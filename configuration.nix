@@ -91,7 +91,6 @@
     neovim
     mpv
     waybar
-    hyprlauncher
     hyprpolkitagent
     swaybg
     yazi
@@ -101,7 +100,6 @@
     brightnessctl
     hyprsunset
     unzip
-    hyprtoolkit
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {

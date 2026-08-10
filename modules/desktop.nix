@@ -9,4 +9,10 @@
       default-timeout = 3000;
     };
 	};
+	services.bemenu = {
+	enable = true;
+	package = pkgs.bemenul
+	settings = {
+	};
+	};
 }
