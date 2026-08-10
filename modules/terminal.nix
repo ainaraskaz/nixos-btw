@@ -10,4 +10,17 @@
 		set -g status-fg black";
 	terminal = "screen-256color";
 	};
+	programs.kitty={
+	enable = true;
+	font =  {
+	name = "Ioveska Nerd Font";
+	package = pkgs.ioveska;
+	size = 14;
+	};
+	settings = {
+		enable_audio_bell = false;
+		mouse_hide_wait = "-1.0";
+		shell = "fish";
+	};
+	}
 }

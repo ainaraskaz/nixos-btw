@@ -89,10 +89,7 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     neovim
-    git
     mpv
-    kitty
-    busybox
     waybar
     hyprlauncher
     mako
@@ -104,6 +101,7 @@
     hyprlock
     brightnessctl
     hyprsunset
+    unzip
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
