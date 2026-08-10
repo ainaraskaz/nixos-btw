@@ -1,7 +1,10 @@
 { config, pkgs, ... }:
 
 {
-imports =[./modules/terminal.nix];
+imports =[
+./modules/terminal.nix
+./modules/notifactions.nix
+];
 	home.username = "ainaras";
 	home.homeDirectory = "/home/ainaras";
 	programs.git = {

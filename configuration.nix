@@ -92,7 +92,6 @@
     mpv
     waybar
     hyprlauncher
-    mako
     hyprpolkitagent
     swaybg
     yazi

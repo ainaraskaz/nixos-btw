@@ -13,8 +13,8 @@
 	programs.kitty={
 	enable = true;
 	font =  {
-	name = "Ioveska Nerd Font";
-	package = pkgs.ioveska;
+	name = "Iosevka Nerd Font";
+	package = pkgs.iosevka;
 	size = 14;
 	};
 	settings = {
@@ -22,5 +22,5 @@
 		mouse_hide_wait = "-1.0";
 		shell = "fish";
 	};
-	}
+	};
 }
