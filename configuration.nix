@@ -92,7 +92,6 @@
     git
     mpv
     kitty
-    tmux
     busybox
     waybar
     hyprlauncher
@@ -101,6 +100,10 @@
     swaybg
     yazi
     networkmanagerapplet
+    hypridle
+    hyprlock
+    brightnessctl
+    hyprsunset
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
