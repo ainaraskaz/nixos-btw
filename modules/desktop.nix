@@ -11,7 +11,7 @@
 	};
 	programs.bemenu = {
 	enable = true;
-	package = pkgs.bemenul
+	package = pkgs.bemenu;
 	settings = {
 	};
 	};
