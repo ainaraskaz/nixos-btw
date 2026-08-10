@@ -2,7 +2,7 @@
 {
 	services.mako = {
 		enable = true;
-		package = pkgs.makeko;
+		package = pkgs.mako;
 		settings = {
       background-color = "#000000";
       border-color = "#FFFFFF";

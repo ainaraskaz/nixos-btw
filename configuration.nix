@@ -101,6 +101,7 @@
     brightnessctl
     hyprsunset
     unzip
+    hyprtoolkit
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
