@@ -3,7 +3,7 @@
 {
 imports =[
 ./modules/terminal.nix
-./modules/notifactions.nix
+./modules/desktop.nix
 ];
 	home.username = "ainaras";
 	home.homeDirectory = "/home/ainaras";
