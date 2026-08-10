@@ -36,7 +36,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "bemenu-run"
+local menu        = "bemenu-run -i -p daryk duris --line-height 28 --binding vim -b -n -fn Iosevka Nerd Font"
 
 
 -------------------
