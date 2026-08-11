@@ -23,4 +23,13 @@
 		shell = "fish";
 	};
 	};
+	programs.fish = {
+		enable = true;
+		package = pkgs.fish;
+		shellAbbrs = {
+		vim = "nvim";
+		cat = "bat";
+		};
+		interactiveShellInit = '' set fish_greeting '';
+	};
 }

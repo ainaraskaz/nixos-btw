@@ -100,7 +100,12 @@
     brightnessctl
     hyprsunset
     unzip
+    bat
+    imv
+    kdePackages.dolphin
+    gcc
   ];
+  environment.variables.EDITOR = "nvim";
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
   	gc = {

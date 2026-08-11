@@ -25,6 +25,7 @@ imports =[
 
 	home.file.".config/hypr".source = config.lib.file.mkOutOfStoreSymlink ./dots/hypr;
 	home.file.".config/waybar".source = config.lib.file.mkOutOfStoreSymlink ./dots/waybar;
+	home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink ./dots/nvim;
     home.stateVersion = "26.05";
     programs.home-manager.enable = true;
 }
