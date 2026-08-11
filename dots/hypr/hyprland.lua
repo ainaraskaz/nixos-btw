@@ -36,7 +36,7 @@ hl.monitor({
 -- Set programs that you use
 local terminal    = "kitty"
 local fileManager = "dolphin"
-local menu        = "bemenu-run -i -p daryk duris --line-height 28 --binding vim -b -n -fn Iosevka Nerd Font"
+local menu        = "bemenu-run -i --line-height 24 --binding vim -b -fn Iosevka Nerd Font -w --vim-esc-exits"
 
 
 -------------------
@@ -49,8 +49,8 @@ local menu        = "bemenu-run -i -p daryk duris --line-height 28 --binding vim
 hl.on("hyprland.start", function () 
    hl.exec_cmd(terminal)
    hl.exec_cmd("nm-applet")
-   hl.exec_cmd("hypridle")
    hl.exec_cmd("hyprsunset")
+   hl.exec_cmd("hypridle")
    hl.exec_cmd("waybar & swaybg -c 000000")
 end)
 
