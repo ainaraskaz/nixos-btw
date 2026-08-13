@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs,... }:
 {
 imports =[
 ./modules/terminal.nix
@@ -24,7 +24,10 @@ imports =[
 
 	home.file.".config/hypr".source = config.lib.file.mkOutOfStoreSymlink ./dots/hypr;
 	home.file.".config/waybar".source = config.lib.file.mkOutOfStoreSymlink ./dots/waybar;
-	home.file.".config/nvim".source = config.lib.file.mkOutOfStoreSymlink ./dots/nvim;
+	home.file."${config.xdg.configHome}/nvim" = {
+		source = "./dots/nvim";
+		recursive = true;
+	};
     home.stateVersion = "26.05";
     programs.home-manager.enable = true;
 }
