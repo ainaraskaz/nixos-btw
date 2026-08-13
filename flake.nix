@@ -19,6 +19,7 @@
 		modules = [
 		./configuration.nix
 		home-manager.nixosModules.default
+		nvf.nixosModules.default
 		{
 			home-manager = {
 			useGlobalPkgs = true;
