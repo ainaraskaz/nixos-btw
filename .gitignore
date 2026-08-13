@@ -1,1 +1,2 @@
 hardware-configuration.nix
+dots/nvim/nvim-pack-lock.json
