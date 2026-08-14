@@ -27,7 +27,7 @@
 		enable = true;
 		package = pkgs.fish;
 		shellAbbrs = {
-		vim = "nvim";
+		#vim = "nvim";
 		cat = "bat";
 		};
 		interactiveShellInit = '' set fish_greeting '';

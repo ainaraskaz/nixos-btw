@@ -103,6 +103,7 @@
     imv
     kdePackages.dolphin
     gcc
+vim
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {

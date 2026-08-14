@@ -1,4 +1,4 @@
-{ config, pkgs,... }:
+{ config, pkgs, ... }:
 let
 	dotfiles = "${config.home.homeDirectory}/nixos-btw/dots";
 	create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
@@ -12,7 +12,7 @@ in
 imports =[
 ./modules/terminal.nix
 ./modules/desktop.nix
-./modules/desktop.nix
+./modules/nvim.nix
 ];
 	home.username = "ainaras";
 	home.homeDirectory = "/home/ainaras";
