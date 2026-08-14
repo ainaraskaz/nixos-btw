@@ -1,0 +1,14 @@
+vim.pack.add({
+	"https://github.com/nvim-mini/mini.pairs",
+	"https://github.com/nvim-mini/mini.ai",
+	"https://github.com/nvim-mini/mini.diff",
+	"https://github.com/nvim-mini/mini-git",
+	"https://github.com/nvim-mini/mini.icons",
+	"https://github.com/nvim-mini/mini.statusline",
+})
+require("mini.pairs").setup()
+require("mini.ai").setup()
+require("mini.diff").setup()
+require("mini.git").setup()
+require("mini.icons").setup()
+require("mini.statusline").setup()

@@ -47,4 +47,7 @@ vim.cmd.packadd("nvim.undotree")
 vim.cmd.packadd("nvim.difftool")
 
 require("config.autocmds")
+require("config.keymaps")
 require("plugins.noconfig")
+require("plugins.treesitter")
+require("plugins.mini")
