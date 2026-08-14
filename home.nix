@@ -1,8 +1,18 @@
 { config, pkgs,... }:
+let
+	dotfiles = "${config.home.homeDirectory}/nixos-btw/dots";
+	create_symlink = path: config.lib.file.mkOutOfStoreSymlink path;
+	configs = {
+		nvim = "nvim";
+		waybar = "waybar";
+		hypr = "hypr";
+	};
+in
 {
 imports =[
 ./modules/terminal.nix
 ./modules/desktop.nix
+./modules/nvim.nix
 ];
 	home.username = "ainaras";
 	home.homeDirectory = "/home/ainaras";
@@ -14,7 +24,7 @@ imports =[
 		email = "ainaras448@gmail.com";
 		};
 		};
-	};
+	}; 
 	home.pointerCursor = {
   gtk.enable = true;
   name = "phinger-cursors-dark"; 
@@ -22,13 +32,11 @@ imports =[
   size = 32; 
 };
 
-	home.file.".config/hypr".source = config.lib.file.mkOutOfStoreSymlink ./dots/hypr;
-	home.file.".config/waybar".source = config.lib.file.mkOutOfStoreSymlink ./dots/waybar;
-	home.file."${config.xdg.configHome}/nvim" = {
-		source = "./dots/nvim";
+		xdg.configFile = builtins.mapAttrs ( name: subpath:{
+		source = create_symlink "${dotfiles}/${subpath}";
 		recursive = true;
-	};
-    home.stateVersion = "26.05";
+	}) configs;
+	home.stateVersion = "26.05";
     programs.home-manager.enable = true;
 }
 

@@ -21,6 +21,7 @@
 			useUserPackages = true;
 			extraSpecialArgs = {inherit inputs;};
 			users.ainaras = ./home.nix;
+			backupFileExtension = "backup";
 			};
 		}
 		];
