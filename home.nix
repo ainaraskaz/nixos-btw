@@ -12,6 +12,7 @@ in
 imports =[
 ./modules/terminal.nix
 ./modules/desktop.nix
+./modules/desktop.nix
 ];
 	home.username = "ainaras";
 	home.homeDirectory = "/home/ainaras";
