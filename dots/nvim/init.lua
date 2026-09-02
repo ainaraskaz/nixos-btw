@@ -7,8 +7,7 @@ vim.o.relativenumber = true
 
 --disable wrap
 vim.o.wrap = false
-
---keep the cursor in the middle 
+--keep the cursor in the middle
 
 vim.o.scrolloff = 99
 --tabs are 2 instead of 4
@@ -18,7 +17,7 @@ vim.o.softtabstop = 2
 
 --makes it that i can yank and paste from neovim
 vim.o.clipboard = "unnamedplus"
-
+vim.o.undofile = true
 --makes it that it auto indents
 vim.o.autoindent = true
 vim.o.copyindent = true
@@ -42,12 +41,14 @@ vim.o.cmdheight = 0
 --default neovim colorscheme
 vim.cmd.colorscheme("wildcharm")
 
-
 vim.cmd.packadd("nvim.undotree")
 vim.cmd.packadd("nvim.difftool")
 
 require("config.autocmds")
 require("config.keymaps")
+require("config.lsps")
 require("plugins.noconfig")
 require("plugins.treesitter")
 require("plugins.mini")
+require("plugins.conform")
+require("plugins.blink")

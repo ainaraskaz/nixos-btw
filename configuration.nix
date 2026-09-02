@@ -1,11 +1,12 @@
- {config, pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
-  imports =
-    [ # Include the results of the hardware scan.
-      /etc/nixos/hardware-configuration.nix
-	./programs/nvim.nix
-    ];
+  imports = [
+    # Include the results of the hardware scan.
+    /etc/nixos/hardware-configuration.nix
+    ./programs/nvim.nix
+    ./programs/programming.nix
+  ];
 
   # Bootloader.
   boot.loader.systemd-boot.enable = true;
@@ -14,7 +15,7 @@
   # Use latest kernel. boot.kernelPackages = pkgs.linuxPackages_latest;
 
   networking.hostName = "nixos-btw"; # Define your hostname.
-  networking.wireless.enable = true;  # Enables wireless support via wpa_supplicant.
+  networking.wireless.enable = true; # Enables wireless support via wpa_supplicant.
 
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
@@ -34,16 +35,17 @@
   services.xserver.enable = false;
 
   # Enable the KDE Plasma Desktop Environment.
-  services.displayManager.ly.enable = true;
-
+  services.displayManager.ly = {
+    enable = true;
+  };
   # Configure keymap in X11
   services.xserver.xkb = {
     layout = "us";
     variant = "";
   };
   nix.settings.experimental-features = [
-  	"nix-command"
-	"flakes"
+    "nix-command"
+    "flakes"
   ];
 
   # Enable CUPS to print documents.
@@ -58,7 +60,7 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     # If you want to use JACK applications, uncomment this
-    #jack.enable = true;
+    jack.enable = true;
 
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
@@ -73,7 +75,10 @@
     isNormalUser = true;
     description = "ainaras";
     shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     packages = with pkgs; [
     ];
   };
@@ -104,16 +109,30 @@
     imv
     kdePackages.dolphin
     gcc
-vim
+    vim
+    rustup
+    cargo
+    rustc
+    spotify
+    discord
+    jujutsu
+    go
+    cmake
+    gnumake
+    ardour
+    devenv
+    fastfetch
+    runelite
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
-  	gc = {
-		automatic = true;
-		options = "--delete-older-than 7d";
-	};
-	optimise.automatic = true;
+    gc = {
+      automatic = true;
+      options = "--delete-older-than 7d";
+    };
+    optimise.automatic = true;
   };
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

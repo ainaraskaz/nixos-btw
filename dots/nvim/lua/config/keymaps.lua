@@ -1,1 +1,5 @@
 vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+vim.keymap.set("n", "<c-h>", ":bnext<CR>")
+vim.keymap.set("n", "<c-l>", ":bprev<CR>")
+vim.keymap.set("n", "cd", "<cmd>FzfLua files<cr>")
+vim.keymap.set("n", "<leader><leader>", "<cmd>FzfLua buffers<cr>")
