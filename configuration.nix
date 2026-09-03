@@ -7,6 +7,7 @@
     ./programs/nvim.nix
     ./programs/programming.nix
     ./programs/school.nix
+    ./programs/utils.nix
   ];
 
   # Bootloader.
@@ -95,7 +96,6 @@
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
-    mpv
     waybar
     hyprpolkitagent
     swaybg
@@ -105,21 +105,13 @@
     hyprlock
     brightnessctl
     hyprsunset
-    unzip
-    bat
-    imv
     kdePackages.dolphin
-    gcc
     vim
     rustup
     cargo
     rustc
     spotify
     discord
-    jujutsu
-    go
-    cmake
-    gnumake
     ardour
     devenv
     fastfetch
