@@ -6,6 +6,7 @@
     /etc/nixos/hardware-configuration.nix
     ./programs/nvim.nix
     ./programs/programming.nix
+    ./programs/school.nix
   ];
 
   # Bootloader.

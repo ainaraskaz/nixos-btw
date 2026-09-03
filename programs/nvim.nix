@@ -6,10 +6,19 @@
     fd
     ripgrep
 
+    #LSPs
     nixd
+    roslyn-ls
     lua-language-server
+    vtsls
+    vue-language-server
+    #formatters
     nixfmt
     stylua
+    csharpier
+    prettier
+    prettierd
+    eslint_d
   ];
   programs.neovim = {
     enable = true;
