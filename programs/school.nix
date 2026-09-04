@@ -4,7 +4,7 @@
     onlyoffice-desktopeditors
     openfortivpn
     openfortivpn-webview
-
+    anki
   ];
 
 }

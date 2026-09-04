@@ -41,7 +41,7 @@ vim.lsp.config("lua_ls", {
 	settings = {
 		Lua = {
 			diagnostics = {
-				globals = { "vim" },
+				globals = { "vim", "hl" },
 			},
 		},
 	},
@@ -50,7 +50,8 @@ vim.lsp.config("lua_ls", {
 vim.lsp.enable("lua_ls")
 vim.lsp.enable("nixd")
 vim.lsp.enable("stylua")
-vim.lsp.enable("roslyn_ls")
+vim.lsp.enable("roslyn_ls") --csharp lsp
 vim.lsp.enable("vtsls")
 vim.lsp.enable("vue_ls")
+vim.lsp.enable("clangd")
 vim.diagnostic.config({ virtual_text = true })

@@ -11,12 +11,19 @@
     dotnet-sdk_10
     dotnet-aspnetcore_10
     dotnet-ef
+    dotnet-runtime_10
     #other
     gcc
     go
+    clang
+    clang-tools
+    #utils for programming
     gnumake
     cmake
     jujutsu
+    #ides text editors
+    jetbrains.rider
+    jetbrains.idea
   ];
 
 }

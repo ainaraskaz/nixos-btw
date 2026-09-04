@@ -7,6 +7,10 @@
     bat
     imv
     fcrackzip
+    ffmpeg
+    grim
+    slurp
+    wl-clipboard
   ];
 
 }

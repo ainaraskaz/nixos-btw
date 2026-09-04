@@ -9,6 +9,7 @@ require("conform").setup({
 		typescript = { "prettier" },
 		javascript = { "prettier" },
 		vue = { "prettier" },
+		cpp = { "clang-format" },
 	},
 })
 vim.api.nvim_create_autocmd("BufWritePre", {
