@@ -20,11 +20,11 @@
     settings = {
       enable_audio_bell = false;
       mouse_hide_wait = "-1.0";
-      shell = "fish";
+      shell = "zsh";
     };
   };
   programs.fish = {
-    enable = true;
+    enable = false;
     package = pkgs.fish;
     shellAbbrs = {
       cat = "bat";
@@ -32,8 +32,33 @@
       cdn = "cd ~/nixos-btw";
     };
     shellAliases = {
+      msosa = "steam-run '/home/ainaras/Magic Systems of Systems Architect/bin/msosa'";
     };
     interactiveShellInit = "set fish_greeting 
     ";
+  };
+  programs.zsh = {
+    enable = true;
+    enableCompletion = true;
+    autosuggestion.enable = true;
+    syntaxHighlighting.enable = true;
+    shellAliases = {
+      ll = "ls -l";
+      edit = "sudo -e";
+      nrs = "sudo nixos-rebuild switch --flake --impure";
+      msosa = "steam-run '/home/ainaras/Magic Systems of Systems Architect/bin/msosa'";
+      cat = "bat";
+      cdn = "cd ~/nixos-btw";
+    };
+
+    history.size = 10000;
+    history.ignoreAllDups = true;
+    oh-my-zsh = {
+      enable = true;
+      theme = "robbyrussell";
+      plugins = [
+        "git"
+      ];
+    };
   };
 }

@@ -6,11 +6,24 @@
     mpv
     bat
     imv
-    fcrackzip
     ffmpeg
     grim
     slurp
     wl-clipboard
+    man-pages
+    man-pages-posix
+    valgrind
+    jq
+    p7zip
+    wine64
+    winetricks
+    xwayland
+    protonup-qt
+    mesa
+    mesa-demos
+    wget
+    unrar
+    strongswan
   ];
 
 }

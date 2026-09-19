@@ -12,6 +12,7 @@
     lua-language-server
     vtsls
     vue-language-server
+
     #formatters
     nixfmt
     stylua

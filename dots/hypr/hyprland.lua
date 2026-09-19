@@ -45,6 +45,7 @@ local menu = "bemenu-run -i --line-height 24 --binding vim -b -fn Iosevka Nerd F
 hl.on("hyprland.start", function()
 	hl.exec_cmd(terminal)
 	hl.exec_cmd("nm-applet")
+	hl.exec_cmd("blueman-applet")
 	hl.exec_cmd("hyprsunset")
 	hl.exec_cmd("hypridle")
 	--hl.exec_cmd("waybar & swaybg -i ../../walls/01-nature-of-fear.webp")
@@ -101,7 +102,7 @@ hl.config({
 		-- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
 		allow_tearing = false,
 
-		layout = "dwindle",
+		layout = "master",
 	},
 
 	decoration = {
@@ -129,6 +130,11 @@ hl.config({
 
 	animations = {
 		enabled = true,
+	},
+})
+hl.config({
+	xwayland = {
+		force_zero_scaling = true,
 	},
 })
 
@@ -189,6 +195,7 @@ hl.config({
 hl.config({
 	master = {
 		new_status = "master",
+		orientation = "left",
 	},
 })
 
@@ -196,6 +203,7 @@ hl.config({
 hl.config({
 	scrolling = {
 		fullscreen_on_one_column = true,
+		column_width = 1,
 	},
 })
 
@@ -216,10 +224,10 @@ hl.config({
 
 hl.config({
 	input = {
-		kb_layout = "us",
+		kb_layout = "us,lt",
 		kb_variant = "",
 		kb_model = "",
-		kb_options = "",
+		kb_options = "grp:alt_shift_toggle",
 		kb_rules = "",
 
 		follow_mouse = 1,
@@ -228,6 +236,7 @@ hl.config({
 
 		touchpad = {
 			natural_scroll = false,
+			disable_while_typing = true,
 		},
 	},
 })
@@ -241,8 +250,12 @@ hl.gesture({
 -- Example per-device config
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
-	name = "epic-mouse-v1",
+	name = "syna8022:00-06cb:ce67-touchpad",
 	sensitivity = -0.5,
+	enabled = false,
+})
+hl.device({
+	name = "steelseries-steelseries-prime+",
 })
 
 ---------------------
@@ -267,8 +280,8 @@ hl.bind(mainMod .. " + J", hl.dsp.layout("togglesplit")) -- dwindle only
 hl.bind("Print", hl.dsp.exec_cmd('grim -g "$(slurp -d)" - | wl-copy'))
 
 -- Move focus with mainMod + arrow keys
-hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "left" }))
-hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + l", hl.dsp.focus({ direction = "right" }))
+hl.bind(mainMod .. " + h", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + k", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + j", hl.dsp.focus({ direction = "down" }))
 
@@ -287,6 +300,7 @@ hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:mag
 -- Scroll through existing workspaces with mainMod + scroll
 hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
 hl.bind(mainMod .. " + mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mainMod .. " + f", hl.dsp.window.fullscreen({ mode = "maximized" }))
 
 -- Move/resize windows with mainMod + LMB/RMB and dragging
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })

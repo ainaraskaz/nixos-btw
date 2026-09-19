@@ -17,13 +17,19 @@
     go
     clang
     clang-tools
+    jdk17
+    jre17_minimal
     #utils for programming
     gnumake
     cmake
     jujutsu
+    gdb
     #ides text editors
     jetbrains.rider
     jetbrains.idea
+    opencode
+    vscodium
+    bruno
   ];
 
 }

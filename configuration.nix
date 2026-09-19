@@ -8,6 +8,7 @@
     ./programs/programming.nix
     ./programs/school.nix
     ./programs/utils.nix
+    ./programs/programs.nix
   ];
 
   # Bootloader.
@@ -24,8 +25,14 @@
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
   # Enable networking
-  networking.networkmanager.enable = true;
-
+  networking.networkmanager = {
+    enable = true;
+    wifi.powersave = true;
+    plugins = with pkgs; [
+      networkmanager-fortisslvpn
+      networkmanager-strongswan
+    ];
+  };
   # Set your time zone.
   time.timeZone = "Europe/Vilnius";
 
@@ -34,15 +41,24 @@
 
   # Enable the X11 windowing system.
   # You can disable this if you're only using the Wayland session.
-  services.xserver.enable = false;
+  services.xserver = {
+    enable = true;
 
-  # Enable the KDE Plasma Desktop Environment.
+    windowManager.i3 = {
+      enable = true;
+      extraPackages = with pkgs; [
+        dmenu # application launcher most people use
+        i3status # gives you the default i3 status bar
+        i3lock # default i3 screen locker
+      ];
+    };
+  }; # Enable the KDE Plasma Desktop Environment.
   services.displayManager.ly = {
     enable = true;
   };
   # Configure keymap in X11
   services.xserver.xkb = {
-    layout = "us";
+    layout = "us,lt";
     variant = "";
   };
   nix.settings.experimental-features = [
@@ -62,11 +78,16 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     # If you want to use JACK applications, uncomment this
-    jack.enable = true;
+    #jack.enable = true;
 
     # use the example session manager (no others are packaged yet so this is enabled by default,
     # no need to redefine it in your config for now)
     #media-session.enable = true;
+  };
+  services.blueman.enable = true;
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = false;
   };
 
   # Enable touchpad support (enabled default in most desktopManager).
@@ -76,7 +97,7 @@
   users.users."ainaras" = {
     isNormalUser = true;
     description = "ainaras";
-    shell = pkgs.fish;
+    shell = pkgs.zsh;
     extraGroups = [
       "networkmanager"
       "wheel"
@@ -88,9 +109,10 @@
   # Install firefox.
   programs.firefox.enable = true;
   programs.hyprland.enable = true;
-  programs.fish.enable = true;
+  programs.zsh.enable = true;
+  programs.gamescope.enable = true;
+  programs.gamemode.enable = true;
 
-  # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile. To search, run:
@@ -111,12 +133,9 @@
     rustup
     cargo
     rustc
-    spotify
-    discord
-    ardour
     devenv
     fastfetch
-    runelite
+    tree
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
