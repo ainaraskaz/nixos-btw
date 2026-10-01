@@ -251,8 +251,9 @@ hl.gesture({
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/ for more
 hl.device({
 	name = "syna8022:00-06cb:ce67-touchpad",
-	sensitivity = -0.5,
+	sensitivity = 0.5,
 	enabled = false,
+	disable_while_typing = true,
 })
 hl.device({
 	name = "steelseries-steelseries-prime+",

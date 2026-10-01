@@ -30,6 +30,9 @@
     opencode
     vscodium
     bruno
+    lazygit
+    cjson
+    bear
   ];
 
 }

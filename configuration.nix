@@ -101,6 +101,7 @@
     extraGroups = [
       "networkmanager"
       "wheel"
+      "libvirtd"
     ];
     packages = with pkgs; [
     ];
@@ -112,6 +113,7 @@
   programs.zsh.enable = true;
   programs.gamescope.enable = true;
   programs.gamemode.enable = true;
+  programs.virt-manager.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 
@@ -149,6 +151,8 @@
     NIXOS_OZONE_WL = "1";
     DOTNET_ROOT = "${pkgs.dotnet-sdk_10}";
   };
+  virtualisation.libvirtd.enable = true;
+  virtualisation.spiceUSBRedirection.enable = true;
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.

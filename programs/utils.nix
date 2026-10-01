@@ -24,6 +24,10 @@
     wget
     unrar
     strongswan
+    dnsmasq
+    swtpm
+    btop
+    dpkg
   ];
 
 }

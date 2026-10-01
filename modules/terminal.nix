@@ -49,6 +49,7 @@
       msosa = "steam-run '/home/ainaras/Magic Systems of Systems Architect/bin/msosa'";
       cat = "bat";
       cdn = "cd ~/nixos-btw";
+      camera = "~/nixos-btw/scripts/camera";
     };
 
     history.size = 10000;

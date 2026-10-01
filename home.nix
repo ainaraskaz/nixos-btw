@@ -12,6 +12,7 @@ in
   imports = [
     ./modules/terminal.nix
     ./modules/desktop.nix
+    ./modules/emacs.nix
   ];
   home.username = "ainaras";
   home.homeDirectory = "/home/ainaras";
@@ -22,6 +23,12 @@ in
         name = "ainaras";
         email = "ainaras448@gmail.com";
       };
+    };
+  };
+  dconf.settings = {
+    "org/virt-manager/virt-manager/connections" = {
+      autoconnect = [ "qemu:///system" ];
+      uris = [ "qemu:///system" ];
     };
   };
   home.pointerCursor = {

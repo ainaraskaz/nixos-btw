@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+
+ffplay -f v4l2 -vf hflip /dev/video0
+

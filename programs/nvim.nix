@@ -20,6 +20,7 @@
     prettier
     prettierd
     eslint_d
+    mbake
   ];
   programs.neovim = {
     enable = true;

@@ -13,6 +13,7 @@ require("conform").setup({
 		c = { "clang-format" },
 		json = { "jq" },
 		jsonc = { "jq" },
+		make = { "bake" },
 	},
 })
 vim.api.nvim_create_autocmd("BufWritePre", {
