@@ -17,10 +17,15 @@
       swtpm.enable = true; # Enables software TPM emulation
     };
   };
+  virtualisation.waydroid.package = pkgs.waydroid-nftables;
+  virtualisation.waydroid.enable = true;
+
+  virtualisation.virtualbox.host.enable = true;
+  users.extraGroups.vboxusers.members = [ "ainaras" ];
   services.qemuGuest.enable = true;
   services.spice-vdagentd.enable = true;
   environment.systemPackages = with pkgs; [
-    gimp
+    kdePackages.kolourpaint
     steam-run
     aseprite
     discord
@@ -31,6 +36,9 @@
     qbittorrent
     lutris
     protonplus
+    librewolf
+    qalculate-gtk
+    wl-clipboard
   ];
 
 }

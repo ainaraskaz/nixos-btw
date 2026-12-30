@@ -12,6 +12,8 @@
     lua-language-server
     vtsls
     vue-language-server
+    rust-analyzer
+    pyright
 
     #formatters
     nixfmt
@@ -21,6 +23,8 @@
     prettierd
     eslint_d
     mbake
+    rustfmt
+    black
   ];
   programs.neovim = {
     enable = true;

@@ -50,4 +50,7 @@ vim.lsp.enable("roslyn_ls") --csharp lsp
 vim.lsp.enable("vtsls")
 vim.lsp.enable("vue_ls")
 vim.lsp.enable("clangd")
+vim.lsp.enable("hls")
+vim.lsp.enable("rust_analyzer")
+vim.lsp.enable("pyright")
 vim.diagnostic.config({ virtual_text = true })

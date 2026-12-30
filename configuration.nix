@@ -9,6 +9,7 @@
     ./programs/school.nix
     ./programs/utils.nix
     ./programs/programs.nix
+    ./programs/docker.nix
   ];
 
   # Bootloader.
@@ -29,7 +30,7 @@
     enable = true;
     wifi.powersave = true;
     plugins = with pkgs; [
-      networkmanager-fortisslvpn
+      networkmanager-openconnect
       networkmanager-strongswan
     ];
   };
@@ -102,6 +103,7 @@
       "networkmanager"
       "wheel"
       "libvirtd"
+      "docker"
     ];
     packages = with pkgs; [
     ];
@@ -114,15 +116,21 @@
   programs.gamescope.enable = true;
   programs.gamemode.enable = true;
   programs.virt-manager.enable = true;
+  services.flatpak.enable = true;
 
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
   environment.systemPackages = with pkgs; [
     waybar
     hyprpolkitagent
     swaybg
+    chromium
     hyprpaper
     yazi
     networkmanagerapplet
@@ -132,12 +140,12 @@
     hyprsunset
     kdePackages.dolphin
     vim
-    rustup
-    cargo
-    rustc
     devenv
     fastfetch
     tree
+    helix
+    runelite
+    easyeffects
   ];
   fonts.packages = with pkgs; [ nerd-fonts.iosevka ];
   nix = {
@@ -171,8 +179,10 @@
   # networking.firewall.allowedTCPPorts = [ ... ];
   # networking.firewall.allowedUDPPorts = [ ... ];
   # Or disable the firewall altogether.
-  # networking.firewall.enable = false;
-
+  networking.firewall = {
+    enable = false;
+    allowedTCPPorts = [ 22 ];
+  };
   system.stateVersion = "26.05"; # Did you read the comment?
 
 }

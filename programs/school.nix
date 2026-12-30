@@ -2,8 +2,7 @@
 {
   environment.systemPackages = with pkgs; [
     onlyoffice-desktopeditors
-    openfortivpn
-    openfortivpn-webview
+    libreoffice
     anki
   ];
 

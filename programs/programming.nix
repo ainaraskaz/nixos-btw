@@ -5,6 +5,7 @@
     nodejs
     bun
     pnpm
+    python3
     #databases
     sqlite
     #donet stuff
@@ -14,25 +15,36 @@
     dotnet-runtime_10
     #other
     gcc
+    lua
+    love
+    luarocks
     go
     clang
     clang-tools
+    jdk11
+    jdk25
     jdk17
-    jre17_minimal
+    jre11_minimal
     #utils for programming
     gnumake
     cmake
-    jujutsu
     gdb
     #ides text editors
     jetbrains.rider
     jetbrains.idea
     opencode
+    claude-code
+    pi-coding-agent
     vscodium
     bruno
     lazygit
     cjson
     bear
+    mkcert
+    rustc
+    cargo
+    rustfmt
+    clippy
   ];
 
 }

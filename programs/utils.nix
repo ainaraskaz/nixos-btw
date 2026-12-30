@@ -1,5 +1,9 @@
 { config, pkgs, ... }:
 {
+  programs.nix-ld.enable = true;
+  services.tailscale = {
+    enable = true;
+  };
   environment.systemPackages = with pkgs; [
     zip
     unzip
@@ -28,6 +32,8 @@
     swtpm
     btop
     dpkg
+    tailscale
+    dig
   ];
 
 }

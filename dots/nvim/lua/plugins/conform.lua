@@ -14,6 +14,8 @@ require("conform").setup({
 		json = { "jq" },
 		jsonc = { "jq" },
 		make = { "bake" },
+		rust = { "rustfmt" },
+		python = { "black" },
 	},
 })
 vim.api.nvim_create_autocmd("BufWritePre", {

@@ -25,6 +25,15 @@ in
       };
     };
   };
+  programs.jujutsu = {
+    enable = true;
+    settings = {
+      user = {
+        name = "ainaras";
+        email = "ainaras448@gmail.com";
+      };
+    };
+  };
   dconf.settings = {
     "org/virt-manager/virt-manager/connections" = {
       autoconnect = [ "qemu:///system" ];
@@ -32,6 +41,7 @@ in
     };
   };
   home.pointerCursor = {
+    enable = true;
     gtk.enable = true;
     name = "phinger-cursors-dark";
     package = pkgs.phinger-cursors;
@@ -43,7 +53,7 @@ in
       color-scheme = "prefer-dark";
     };
   };
-
+  home.sessionVariables.BROWSER = "firefox";
   gtk = {
     enable = true;
     gtk3.extraConfig = {
@@ -53,7 +63,15 @@ in
       gtk-application-prefer-dark-theme = 1;
     };
   };
+  programs = {
+    direnv = {
+      enable = true;
+      enableBashIntegration = true; # see note on other shells below
+      nix-direnv.enable = true;
+    };
 
+    bash.enable = true; # see note on other shells below
+  };
   xdg.configFile = builtins.mapAttrs (name: subpath: {
     source = create_symlink "${dotfiles}/${subpath}";
     recursive = true;

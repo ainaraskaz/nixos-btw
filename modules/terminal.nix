@@ -21,10 +21,11 @@
       enable_audio_bell = false;
       mouse_hide_wait = "-1.0";
       shell = "zsh";
+      term = "xterm-256color";
     };
   };
   programs.fish = {
-    enable = false;
+    enable = true;
     package = pkgs.fish;
     shellAbbrs = {
       cat = "bat";
@@ -46,7 +47,11 @@
       ll = "ls -l";
       edit = "sudo -e";
       nrs = "sudo nixos-rebuild switch --flake --impure";
-      msosa = "steam-run '/home/ainaras/Magic Systems of Systems Architect/bin/msosa'";
+      #msosa = "steam-run \"/home/ainaras/Magic Systems of Systems Architect/bin/msosa\"";
+      #msosa = "nix-shell '/home/ainaras/Magic Systems of Systems Architect/shell.nix' --run 'bin/msosa'";
+      msosa = "cd \"/home/ainaras/Magic Systems of Systems Architect\" && nix-shell shell.nix --run bin/msosa";
+      vpn-off = "sudo tailscale set --exit-node=";
+      vpn-on = "sudo tailscale set --exit-node=homelab";
       cat = "bat";
       cdn = "cd ~/nixos-btw";
       camera = "~/nixos-btw/scripts/camera";
